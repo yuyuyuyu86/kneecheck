@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>膝痛セルフチェック</title>
+
+<style>
+
+body{
+font-family: sans-serif;
+background:#f4f7fb;
+text-align:center;
+padding:20px;
+}
+
+.container{
+background:white;
+max-width:420px;
+margin:auto;
+padding:25px;
+border-radius:12px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+button{
+padding:12px 20px;
+margin:10px;
+font-size:16px;
+border:none;
+border-radius:8px;
+background:#4CAF50;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#45a049;
+}
+
+.lineButton{
+background:#06C755;
+font-size:18px;
+padding:15px 25px;
+}
+
+.small{
+font-size:12px;
+color:#666;
+}
+
+ul{
+text-align:left;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>膝の痛みセルフチェック</h2>
+
+<div id="questionBox"></div>
+
+<div id="answerBox"></div>
+
+<div id="resultBox"></div>
+
+</div>
+
+<script>
+
+let current = 0;
+
+let answers = [];
+
+const questions = [
+
+"階段を降りるときに膝が痛いですか？",
+"朝起きたとき膝がこわばりますか？",
+"膝の内側が痛いですか？",
+"膝を伸ばしきれない感じがありますか？",
+"膝の裏が腫れている感じがありますか？",
+"歩き始めるときに痛みますか？",
+"しゃがむと膝が痛いですか？",
+"膝が引っかかる感じがありますか？",
+"長時間歩くと膝が痛くなりますか？",
+"椅子から立つとき膝が痛いですか？",
+"膝を押すと痛い場所がありますか？",
+"膝が腫れている感じがありますか？"
+
+];
+
+function showQuestion(){
+
+document.getElementById("resultBox").innerHTML="";
+
+let q = questions[current];
+
+document.getElementById("questionBox").innerHTML="<h3>"+q+"</h3>";
+
+document.getElementById("answerBox").innerHTML=
+
+"<button onclick='answer(true)'>はい</button>"+
+
+"<button onclick='answer(false)'>いいえ</button>";
+
+}
+
+function answer(a){
+
+answers.push(a);
+
+current++;
+
+if(current < questions.length){
+
+showQuestion();
+
+}else{
+
+showResult();
+
+}
+
+}
+
+function showResult(){
+
+let score = answers.filter(v=>v).length;
+
+let main="";
+let sub="";
+let exercise="";
+
+if(score >=9){
+
+main="変形性膝関節症の可能性";
+
+sub="膝蓋大腿関節痛";
+
+exercise=
+
+"<li>ヒップヒンジ</li>"+
+
+"<li>クラムシェル</li>"+
+
+"<li>サイドウォーク</li>"+
+
+"<li>ふくらはぎストレッチ</li>";
+
+}
+
+else if(score >=6){
+
+main="膝蓋大腿関節痛 (PFPS)";
+
+sub="股関節の機能低下による膝負担";
+
+exercise=
+
+"<li>クラムシェル</li>"+
+
+"<li>サイドウォーク</li>"+
+
+"<li>ヒップヒンジ</li>"+
+
+"<li>ステップダウン練習</li>";
+
+}
+
+else if(score >=3){
+
+main="鵞足炎の可能性";
+
+sub="股関節・足首の機能低下";
+
+exercise=
+
+"<li>内ももストレッチ</li>"+
+
+"<li>クラムシェル</li>"+
+
+"<li>ふくらはぎストレッチ</li>";
+
+}
+
+else{
+
+main="大きな膝トラブルの可能性は低い";
+
+sub="股関節・足首の硬さ";
+
+exercise=
+
+"<li>ヒップヒンジ</li>"+
+
+"<li>ふくらはぎストレッチ</li>";
+
+}
+
+document.getElementById("questionBox").innerHTML="";
+
+document.getElementById("answerBox").innerHTML="";
+
+document.getElementById("resultBox").innerHTML=
+
+"<h3>診断結果</h3>"+
+
+"<p><b>最も可能性が高い原因</b></p>"+
+
+"<p>"+main+"</p>"+
+
+"<p><b>他にも可能性がある原因</b></p>"+
+
+"<p>"+sub+"</p>"+
+
+"<h4>おすすめ改善エクササイズ</h4>"+
+
+"<ul>"+exercise+"</ul>"+
+
+"<hr>"+
+
+"<h3>膝の痛みをこれ以上悪化させないために</h3>"+
+
+"<p>50代になると膝の痛みは<br>気づかないうちに進行することがあります。</p>"+
+
+"<p>LINEでは<br><b>『膝の痛みを改善するセルフケア教科書』</b><br>を無料でお渡ししています。</p>"+
+
+"<ul>"+
+
+"<li>膝の負担を減らす歩き方</li>"+
+
+"<li>膝を守る生活習慣</li>"+
+
+"<li>自宅でできるセルフケア</li>"+
+
+"<li>膝痛を悪化させない運動</li>"+
+
+"</ul>"+
+
+"<p><b>※LINE登録後すぐ受け取れます</b></p>"+
+
+"<a href='https://lin.ee/Qqpr6DWW'><button class='lineButton'>LINEで取得する</button></a>"+
+
+"<p class='small'>※この診断は医療診断ではなくセルフチェックです。強い痛み・腫れ・ロックがある場合は整形外科を受診してください。</p>";
+
+}
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
